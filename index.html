@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    background: radial-gradient(circle, #ffe6ea, #ffc0cb);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .box {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    width: 340px;
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  p {
+    font-size: 18px;
+    min-height: 50px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    animation: pulse 1.6s infinite;
+    box-shadow: 0 0 15px rgba(255,77,109,0.6);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 10px rgba(255,77,109,0.5); }
+    50% { box-shadow: 0 0 25px rgba(255,77,109,0.9); }
+    100% { box-shadow: 0 0 10px rgba(255,77,109,0.5); }
+  }
+
+  #no {
+    background: #ddd;
+  }
+
+  .shake {
+    animation: shake 0.4s;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+
+  .confetti {
+    position: fixed;
+    top: -10px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+  <h1 id="title">Will you be my Valentine? 💕</h1>
+  <p id="sub">I have something special to ask you 💌</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="startLove()">YES 😍</button>
+    <button id="no" onclick="noClicked()">NO 🙈</button>
+  </div>
+</div>
+
+<script>
+/* ---------- NO BUTTON ---------- */
+let noCount = 0;
+const noTexts = [
+  "Hey… think again 🥺",
+  "Your heart is smiling already ❤️",
+  "That NO sounds fake 😏",
+  "I’ll wait… patiently 😌",
+  "Okay okay… last chance 😘"
+];
+
+function noClicked() {
+  const sub = document.getElementById("sub");
+  const noBtn = document.getElementById("no");
+
+  sub.innerText = noTexts[noCount % noTexts.length];
+  noBtn.classList.add("shake");
+  setTimeout(() => noBtn.classList.remove("shake"), 400);
+
+  noCount++;
+
+  if (noCount > 4) {
+    noBtn.innerText = "YES 😍";
+    noBtn.style.background = "#ff4d6d";
+    noBtn.style.color = "white";
+    noBtn.onclick = startLove;
+  }
+}
+
+/* ---------- YES STORY ---------- */
+function startLove() {
+  document.getElementById("box").innerHTML = `
+    <h1>Wait… 🥺</h1>
+    <p id="type"></p>
+  `;
+  typeWriter();
+  startConfetti("❤️", 300);
+}
+
+const message =
+"I didn’t plan this page… but I planned you.\n\n" +
+"Every smile of yours makes my world lighter.\n" +
+"Every message from you feels like home.\n\n" +
+"So today, Subhashree…";
+
+let i = 0;
+function typeWriter() {
+  const el = document.getElementById("type");
+  if (i < message.length) {
+    el.innerHTML += message.charAt(i) === "\n" ? "<br>" : message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  } else {
+    finalReveal();
+  }
+}
+
+function finalReveal() {
+  setTimeout(() => {
+    document.getElementById("box").innerHTML = `
+      <h1 style="font-size:26px;">Subhashree ❤️</h1>
+      <p>I choose you.</p>
+      <p><strong>I love you.</strong> 💕</p>
+      <p>Today. Tomorrow. Always.</p>
+      <p style="font-size:22px;">Happy Valentine’s Day 💖</p>
+    `;
+    startConfetti("💖", 150);
+  }, 800);
+}
+
+
+/* ---------- EFFECTS ---------- */
+function startConfetti(symbol, speed) {
+  setInterval(() => createEmoji(symbol), speed);
+}
+
+function createEmoji(symbol) {
+  const e = document.createElement("div");
+  e.className = "confetti";
+  e.innerText = symbol;
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.fontSize = Math.random() * 25 + 20 + "px";
+  e.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
